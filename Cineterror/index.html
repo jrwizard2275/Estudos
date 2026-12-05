@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocturna — Arquivo do Terror por Décadas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO E MENU DE DÉCADAS -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">NOCTUR<span>NA</span></a>
+
+      <nav class="decade-menu">
+  <a href="index.html" class="decade-btn active">Todas</a>
+  <a href="anos60.html" class="decade-btn">Anos 60</a>
+  <a href="anos70.html" class="decade-btn">Anos 70</a>
+  <a href="anos80.html" class="decade-btn">Anos 80</a>
+  <a href="anos90.html" class="decade-btn">Anos 90</a>
+  <a href="anos2000.html" class="decade-btn">Anos 2000</a>
+  <a href="anos2010.html" class="decade-btn">Anos 2010</a>
+  <a href="anos2020.html" class="decade-btn">Anos 2020</a>
+</nav>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar filme ou diretor...">
+      </div>
+    </div>
+  </header>
+
+  <!-- DESTAQUE PRINCIPAL (HERO) -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">CLÁSSICO IMORTAL • ANOS 70</span>
+      <h1>O Exorcista</h1>
+      <p class="hero-meta">1973 • William Friedkin • Terror Sobrenatural • ★ 8.1</p>
+      <p class="hero-desc">
+        Quando uma garota de 12 anos é possuída por uma entidade misteriosa, sua mãe busca a ajuda de dois padres para salvá-la antes que seja tarde demais.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-blood" onclick="abrirModalDestaque()">Ver Ficha Completa</button>
+        <a href="#acervo" class="btn-ghost">Explorar Décadas ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADE DO ACERVO -->
+  <main id="acervo" class="main-container">
+    <div class="section-header">
+      <div>
+        <h2 id="tituloSecao">Todo o Arquivo do Terror</h2>
+        <p id="contadorFilmes" class="subtitle-count">Exibindo 18 títulos</p>
+      </div>
+    </div>
+
+    <div class="movies-grid" id="moviesGrid"></div>
+  </main>
+
+  <!-- MODAL DE FICHA TÉCNICA -->
+  <div class="modal-backdrop" id="movieModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="">
+        <div class="modal-info">
+          <span id="modalDecade" class="modal-badge"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalMeta" class="modal-meta"></p>
+          <p id="modalSinopse" class="modal-sinopse"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <p>© 2026 Nocturna — Arquivo Cinematográfico do Terror.</p>
+  </footer>
+
+  <!-- BANCO DE DADOS E FILTROS POR DÉCADA -->
+  <script>
+    const filmesTerror = [
+        // ANOS 60
+  {
+    titulo: "Psicose",
+    ano: 1960,
+    decada: "1960",
+    diretor: "Alfred Hitchcock",
+    subgenero: "Suspense / Slasher",
+    nota: "8.5",
+    img: "imagens/psicose.jpg",
+    sinopse: "Uma secretária foge após roubar dinheiro do chefe e decide passar a noite em um motel isolado gerenciado pelo perturbado Norman Bates."
+  },
+  {
+    titulo: "O Bebê de Rosemary",
+    ano: 1968,
+    decada: "1960",
+    diretor: "Roman Polanski",
+    subgenero: "Terror Psicológico",
+    nota: "8.0",
+    img: "imagens/bebederosemary.jpg",
+    sinopse: "Um jovem casal muda-se para um antigo prédio em Nova York e, quando a esposa engravida, passa a suspeitar que seus vizinhos pertencem a um culto satânico."
+  },
+  {
+    titulo: "A Noite dos Mortos-Vivos",
+    ano: 1968,
+    decada: "1960",
+    diretor: "George A. Romero",
+    subgenero: "Zumbis / Clássico",
+    nota: "7.8",
+    img: "imagens/anoitedosmortos.jpg",
+    sinopse: "Um grupo de desconhecidos refugia-se em uma fazenda isolada na Pensilvânia para sobreviver a uma súbita onda de mortos-vivos."
+  },
+      // ANOS 70
+      {
+        titulo: "O Exorcista",
+        ano: 1973,
+        decada: "1970",
+        diretor: "William Friedkin",
+        subgenero: "Possessão",
+        nota: "8.1",
+        img: "imagens/exorcista.jpg",
+        sinopse: "Uma atriz busca ajuda médica e espiritual desesperada após sua filha de doze anos apresentar comportamentos violentos e sobrenaturais."
+      },
+      {
+        titulo: "O Massacre da Serra Elétrica",
+        ano: 1974,
+        decada: "1970",
+        diretor: "Tobe Hooper",
+        subgenero: "Slasher",
+        nota: "7.4",
+        img: "imagens/massacre.jpg",
+        sinopse: "Cinco amigos visitam uma antiga propriedade no interior do Texas e acabam cruzando o caminho de uma família de canibais e do implacável Leatherface."
+      },
+      {
+        titulo: "Alien: O Oitavo Passageiro",
+        ano: 1979,
+        decada: "1970",
+        diretor: "Ridley Scott",
+        subgenero: "Sci-Fi Horror",
+        nota: "8.5",
+        img: "imagens/alien.jpg",
+        sinopse: "A tripulação da nave comercial Nostromo investiga um sinal de socorro em um planeta remoto e traz a bordo uma forma de vida letal."
+      },
+
+      // ANOS 80
+      {
+        titulo: "O Iluminado",
+        ano: 1980,
+        decada: "1980",
+        diretor: "Stanley Kubrick",
+        subgenero: "Psicológico",
+        nota: "8.4",
+        img: "imagens/iluminado.jpg",
+        sinopse: "Isolado durante o inverno rigoroso no Hotel Overlook, um escritor mergulha lentamente na loucura sob influência de forças malignas."
+      },
+      {
+        titulo: "O Enigma de Outro Mundo",
+        ano: 1982,
+        decada: "1980",
+        diretor: "John Carpenter",
+        subgenero: "Body Horror",
+        nota: "8.2",
+        img: "imagens/enigmadooutro.jpg",
+        sinopse: "Pesquisadores na Antártida são caçados por um organismo alienígena capaz de assumir a forma exata de qualquer ser vivo que absorve."
+      },
+      {
+        titulo: "A Hora do Pesadelo",
+        ano: 1984,
+        decada: "1980",
+        diretor: "Wes Craven",
+        subgenero: "Sobrenatural / Slasher",
+        nota: "7.4",
+        img: "imagens/horadopesadelo.jpg",
+        sinopse: "Adolescentes de uma pequena cidade são perseguidos em seus sonhos por Freddy Krueger, um espírito vingativo que mata no mundo real."
+      },
+
+      // ANOS 90
+      {
+        titulo: "O Silêncio dos Inocentes",
+        ano: 1991,
+        decada: "1990",
+        diretor: "Jonathan Demme",
+        subgenero: "Thriller / Terror",
+        nota: "8.6",
+        img: "imagens/osilencio.jpg",
+        sinopse: "Uma jovem agente do FBI precisa consultar o brilhante e manipulador canibal Dr. Hannibal Lecter para capturar outro assassino em série."
+      },
+      {
+        titulo: "Pânico",
+        ano: 1996,
+        decada: "1990",
+        diretor: "Wes Craven",
+        subgenero: "Slasher",
+        nota: "7.4",
+        img: "imagens/panico.jpg",
+        sinopse: "Um assassino mascarado obcecado por regras de filmes de terror começa a aterrorizar os estudantes da pacata cidade de Woodsboro."
+      },
+      {
+        titulo: "A Bruxa de Blair",
+        ano: 1999,
+        decada: "1990",
+        diretor: "Daniel Myrick",
+        subgenero: "Found Footage",
+        nota: "6.5",
+        img: "imagens/blair.jpg",
+        sinopse: "Três estudantes de cinema desaparecem nas florestas de Maryland enquanto gravam um documentário sobre uma lenda local."
+      },
+
+      // ANOS 2000
+      {
+        titulo: "O Chamado",
+        ano: 2002,
+        decada: "2000",
+        diretor: "Gore Verbinski",
+        subgenero: "Sobrenatural",
+        nota: "7.1",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Uma jornalista investiga uma fita de vídeo amaldiçoada que condena à morte qualquer pessoa que a assista em exatamente sete dias."
+      },
+      {
+        titulo: "Extermínio",
+        ano: 2002,
+        decada: "2000",
+        diretor: "Danny Boyle",
+        subgenero: "Pós-Apocalíptico",
+        nota: "7.5",
+        img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Vinte e oito dias após um vírus da raiva devastar o Reino Unido, um pequeno grupo de sobreviventes luta para encontrar abrigo."
+      },
+      {
+        titulo: "Abismo do Medo",
+        ano: 2005,
+        decada: "2000",
+        diretor: "Neil Marshall",
+        subgenero: "Sobrevivência",
+        nota: "7.2",
+        img: "https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Uma expedição de amigas em uma caverna não mapeada se transforma em pesadelo quando um desabamento bloqueia a saída."
+      },
+
+      // ANOS 2010
+      {
+        titulo: "Invocação do Mal",
+        ano: 2013,
+        decada: "2010",
+        diretor: "James Wan",
+        subgenero: "Sobrenatural",
+        nota: "7.5",
+        img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Os investigadores paranormais Ed e Lorraine Warren trabalham para ajudar uma família aterrorizada por uma presença sombria em sua fazenda."
+      },
+      {
+        titulo: "A Bruxa",
+        ano: 2015,
+        decada: "2010",
+        diretor: "Robert Eggers",
+        subgenero: "Folk Horror",
+        nota: "7.0",
+        img: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Na Nova Inglaterra do século XVII, uma família puritana exilada à beira de uma floresta sombria é dilacerada por forças ocultas."
+      },
+      {
+        titulo: "Hereditário",
+        ano: 2018,
+        decada: "2010",
+        diretor: "Ari Aster",
+        subgenero: "Terror Psicológico",
+        nota: "7.3",
+        img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Após a morte da matriarca da família Graham, segredos perturbadores e um destino trágico começam a assombrar seus descendentes."
+      },
+
+      // ANOS 2020
+      {
+        titulo: "Fale Comigo",
+        ano: 2022,
+        decada: "2020",
+        diretor: "Danny & Michael Philippou",
+        subgenero: "Sobrenatural",
+        nota: "7.1",
+        img: "https://images.unsplash.com/photo-1505635552518-3448ff116af3?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Um grupo de amigos descobre como conjurar espíritos usando uma mão embalsamada, mas um deles vai longe demais e abre uma porta perigosa."
+      },
+      {
+        titulo: "Noites Brutais",
+        ano: 2022,
+        decada: "2020",
+        diretor: "Zach Cregger",
+        subgenero: "Suspense / Terror",
+        nota: "7.0",
+        img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Uma mulher viaja para Detroit e descobre que a casa alugada já está ocupada por um estranho — e esconde algo muito pior no porão."
+      },
+      {
+        titulo: "Nosferatu",
+        ano: 2024,
+        decada: "2020",
+        diretor: "Robert Eggers",
+        subgenero: "Gótico",
+        nota: "7.3",
+        img: "https://images.unsplash.com/photo-1516912481808-3406841bd33c?auto=format&fit=crop&w=500&q=80",
+        sinopse: "Uma história gótica de obsessão entre uma jovem assombrada e o aterrorizante vampiro apaixonado por ela, deixando um rastro de horror."
+      }
+    ];
+
+    let decadaAtual = "Todas";
+    let termoBusca = "";
+
+    const grid = document.getElementById("moviesGrid");
+    const tituloSecao = document.getElementById("tituloSecao");
+    const contadorFilmes = document.getElementById("contadorFilmes");
+    const searchInput = document.getElementById("searchInput");
+    const decadeButtons = document.querySelectorAll(".decade-btn");
+
+    // Modal elements
+    const modal = document.getElementById("movieModal");
+    const closeModal = document.getElementById("closeModal");
+
+    function renderizarFilmes() {
+      const filtrados = filmesTerror.filter(filme => {
+        const bateDecada = decadaAtual === "Todas" || filme.decada === decadaAtual;
+        const bateBusca =
+          filme.titulo.toLowerCase().includes(termoBusca) ||
+          filme.diretor.toLowerCase().includes(termoBusca) ||
+          filme.subgenero.toLowerCase().includes(termoBusca);
+        return bateDecada && bateBusca;
+      });
+
+      tituloSecao.textContent = decadaAtual === "Todas"
+        ? "Todo o Arquivo do Terror"
+        : `Clássicos & Pesadelos — Anos ${decadaAtual.slice(2)}`;
+
+      contadorFilmes.textContent = `${filtrados.length} ${filtrados.length === 1 ? "filme encontrado" : "filmes encontrados"}`;
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<p class="empty-msg">Nenhum filme encontrado para esta busca.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map((filme, index) => `
+        <article class="movie-card" onclick="abrirModal(${filmesTerror.indexOf(filme)})">
+          <div class="poster-box">
+            <span class="decade-tag">Anos ${filme.decada.slice(2)}</span>
+            <span class="rating-badge">★ ${filme.nota}</span>
+            <img src="${filme.img}" alt="${filme.titulo}" loading="lazy">
+            <div class="poster-overlay">
+              <span class="btn-card">Ler Sinopse</span>
+            </div>
+          </div>
+          <div class="movie-info">
+            <span class="movie-genre">${filme.subgenero}</span>
+            <h3>${filme.titulo}</h3>
+            <p class="movie-year">${filme.ano} • ${filme.diretor}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Eventos do menu de décadas
+    decadeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        decadeButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        decadaAtual = btn.dataset.decade;
+        renderizarFilmes();
+      });
+    });
+
+    // Evento de busca
+    searchInput.addEventListener("input", (e) => {
+      termoBusca = e.target.value.toLowerCase().trim();
+      renderizarFilmes();
+    });
+
+    // Funções do Modal
+    function abrirModal(indice) {
+      const f = filmesTerror[indice];
+      document.getElementById("modalImg").src = f.img;
+      document.getElementById("modalDecade").textContent = `ANOS ${f.decada.slice(2)} • ${f.subgenero.toUpperCase()}`;
+      document.getElementById("modalTitle").textContent = `${f.titulo} (${f.ano})`;
+      document.getElementById("modalMeta").textContent = `Direção: ${f.diretor} • Nota IMDb: ★ ${f.nota}`;
+      document.getElementById("modalSinopse").textContent = f.sinopse;
+      modal.classList.add("open");
+    }
+
+    function abrirModalDestaque() {
+      abrirModal(3);
+    }
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Inicializa
+    renderizarFilmes();
+  </script>
+
+</body>
+</html>
