@@ -1,19 +1,22 @@
+/* =========================================
+   VARIÁVEIS E BASE
+========================================= */
 :root {
-  --bg-void: #09090b;
-  --bg-surface: #121216;
-  --bg-card: #18181f;
-  --blood-red: #b91c1c;
-  --blood-bright: #dc2626;
-  --gold-aged: #d4af37;
-  --text-bone: #f4f4f5;
-  --text-ash: #a1a1aa;
-  --border-dark: rgba(255, 255, 255, 0.08);
+  --bg-main: #0a0a0c;
+  --bg-card: #131318;
+  --bg-surface: #1b1b22;
+  --blood: #c81d25;
+  --blood-hover: #e5242d;
+  --text-main: #f2f2f5;
+  --text-muted: #9a9aa6;
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -21,230 +24,234 @@ html {
 }
 
 body {
-  background-color: var(--bg-void);
-  color: var(--text-bone);
+  background-color: var(--bg-main);
+  color: var(--text-main);
   font-family: 'Plus Jakarta Sans', sans-serif;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
-/* === NAVBAR & MENU DE DÉCADAS === */
+/* =========================================
+   CABEÇALHO E MENU (DESKTOP + MOBILE)
+========================================= */
 .navbar {
-  background-color: rgba(9, 9, 11, 0.94);
-  border-bottom: 1px solid rgba(185, 28, 28, 0.35);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 100;
+  background: rgba(10, 10, 12, 0.94);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav-container {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 0.9rem 1.25rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   flex-wrap: wrap;
-  gap: 16px;
 }
 
 .logo {
   font-family: 'Cinzel', serif;
-  font-size: 1.6rem;
   font-weight: 900;
-  color: var(--text-bone);
-  text-decoration: none;
+  font-size: 1.45rem;
   letter-spacing: 2px;
-}
-
-.logo span {
-  color: var(--blood-bright);
+  color: var(--blood);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .decade-menu {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.decade-menu::-webkit-scrollbar {
+  display: none;
 }
 
 .decade-btn {
-  background: transparent;
-  border: 1px solid var(--border-dark);
-  color: var(--text-ash);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 0.5rem 0.95rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
 .decade-btn:hover {
-  border-color: var(--blood-bright);
-  color: var(--text-bone);
+  color: var(--text-main);
 }
 
 .decade-btn.active {
-  background-color: var(--blood-red);
-  border-color: var(--blood-red);
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(185, 28, 28, 0.5);
+  background: var(--blood);
+  border-color: var(--blood);
+  color: #fff;
+}
+
+.search-box {
+  flex: 0 1 260px;
 }
 
 .search-box input {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-dark);
-  color: var(--text-bone);
-  padding: 9px 16px;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.6rem 1rem;
   border-radius: 999px;
-  width: 230px;
-  font-size: 0.84rem;
+  font-size: 16px;
   outline: none;
-  transition: border-color 0.2s;
 }
 
 .search-box input:focus {
-  border-color: var(--blood-bright);
+  border-color: var(--blood);
 }
 
-/* === DESTAQUE (HERO) === */
+/* =========================================
+   BANNER PRINCIPAL (HERO)
+========================================= */
 .hero {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 1.25rem;
   background:
-    linear-gradient(to right, rgba(9, 9, 11, 0.96) 35%, rgba(9, 9, 11, 0.45) 100%),
-    linear-gradient(to top, var(--bg-void) 0%, transparent 30%),
-    url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
-  padding: 85px 24px;
-  border-bottom: 1px solid var(--border-dark);
+    linear-gradient(to right, rgba(10, 10, 12, 0.96) 35%, rgba(10, 10, 12, 0.55) 100%),
+    linear-gradient(to top, var(--bg-main) 5%, transparent 45%),
+    url('imagens/exorcista.jpg') center/cover no-repeat;
 }
 
 .hero-content {
   max-width: 1320px;
+  width: 100%;
   margin: 0 auto;
 }
 
 .hero-tag {
   display: inline-block;
-  background-color: rgba(185, 28, 28, 0.2);
-  border: 1px solid rgba(220, 38, 38, 0.45);
-  color: #fca5a5;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 1.5px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  margin-bottom: 16px;
+  color: var(--blood);
+  background: rgba(200, 29, 37, 0.15);
+  border: 1px solid rgba(200, 29, 37, 0.35);
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 0.9rem;
 }
 
 .hero h1 {
   font-family: 'Cinzel', serif;
-  font-size: 3.2rem;
+  font-size: clamp(2rem, 6vw, 4rem);
   line-height: 1.1;
-  margin-bottom: 12px;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  margin-bottom: 0.65rem;
 }
 
 .hero-meta {
-  font-size: 0.92rem;
-  color: var(--gold-aged);
-  font-weight: 600;
-  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .hero-desc {
-  max-width: 540px;
-  color: var(--text-ash);
+  max-width: 580px;
+  color: #d4d4dc;
   font-size: 0.98rem;
-  margin-bottom: 28px;
+  margin-bottom: 1.6rem;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 14px;
   flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
 .btn-blood,
 .btn-ghost {
-  padding: 13px 24px;
-  border-radius: 10px;
-  font-size: 0.9rem;
-  font-weight: 700;
+  padding: 0.85rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.25s ease;
+  text-align: center;
+  transition: 0.2s ease;
 }
 
 .btn-blood {
-  background-color: var(--blood-red);
-  color: #ffffff;
+  background: var(--blood);
+  color: #fff;
   border: none;
-  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4);
-}
-
-.btn-blood:hover {
-  background-color: var(--blood-bright);
-  transform: translateY(-2px);
 }
 
 .btn-ghost {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: var(--text-bone);
-  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-main);
+  border: 1px solid var(--border);
 }
 
-.btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-}
-
-/* === SEÇÃO PRINCIPAL & GRADE === */
+/* =========================================
+   GRADE DE FILMES
+========================================= */
 .main-container {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 48px 24px 72px;
+  padding: 2.5rem 1.25rem 4.5rem;
 }
 
 .section-header {
-  margin-bottom: 32px;
+  margin-bottom: 1.75rem;
 }
 
 .section-header h2 {
   font-family: 'Cinzel', serif;
-  font-size: 2rem;
-  color: var(--text-bone);
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  margin-bottom: 0.25rem;
 }
 
 .subtitle-count {
-  font-size: 0.85rem;
-  color: var(--text-ash);
-  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
 }
 
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.4rem;
 }
 
 .movie-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-dark);
-  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.movie-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(220, 38, 38, 0.5);
-  box-shadow: 0 14px 30px rgba(185, 28, 28, 0.22);
+.movie-card:active {
+  transform: scale(0.98);
 }
 
 .poster-box {
   position: relative;
-  width: 100%;
   aspect-ratio: 2 / 3;
+  background: linear-gradient(145deg, #181820, #0e0e12);
   overflow: hidden;
 }
 
@@ -253,108 +260,101 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: contrast(1.06) brightness(0.92);
-  transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.movie-card:hover .poster-box img {
-  transform: scale(1.06);
-  filter: contrast(1.1) brightness(1);
+.decade-tag,
+.rating-badge {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(10, 10, 12, 0.85);
 }
 
 .decade-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background-color: var(--blood-red);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  z-index: 2;
+  left: 8px;
 }
 
 .rating-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background-color: rgba(9, 9, 11, 0.85);
-  color: var(--gold-aged);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 9px;
-  border-radius: 6px;
-  z-index: 2;
+  right: 8px;
+  color: #fbbf24;
 }
 
 .poster-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(9, 9, 11, 0.65);
+  background: rgba(10, 10, 12, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
-.movie-card:hover .poster-overlay {
-  opacity: 1;
+@media (hover: hover) {
+  .movie-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(200, 29, 37, 0.5);
+  }
+  .movie-card:hover .poster-overlay {
+    opacity: 1;
+  }
 }
 
 .btn-card {
-  background-color: var(--blood-red);
-  color: #ffffff;
-  font-weight: 700;
+  background: var(--blood);
+  color: #fff;
   font-size: 0.82rem;
-  padding: 10px 18px;
-  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: 6px;
 }
 
 .movie-info {
-  padding: 16px;
+  padding: 0.9rem;
 }
 
 .movie-genre {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+  color: var(--blood);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #f87171;
-  margin-bottom: 4px;
+  margin-bottom: 0.2rem;
 }
 
 .movie-info h3 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.08rem;
-  margin-bottom: 4px;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
 }
 
 .movie-year {
   font-size: 0.8rem;
-  color: var(--text-ash);
+  color: var(--text-muted);
 }
 
 .empty-msg {
   grid-column: 1 / -1;
   text-align: center;
-  color: var(--text-ash);
-  padding: 40px;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
 }
 
-/* === MODAL DE DETALHES === */
+/* =========================================
+   MODAL DE FICHA TÉCNICA
+========================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.82);
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 100;
-  backdrop-filter: blur(6px);
+  padding: 1rem;
 }
 
 .modal-backdrop.open {
@@ -362,145 +362,157 @@ body {
 }
 
 .modal-card {
-  background-color: var(--bg-surface);
-  border: 1px solid rgba(185, 28, 28, 0.45);
-  border-radius: 18px;
-  max-width: 680px;
-  width: 100%;
   position: relative;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.5rem;
 }
 
 .modal-close {
   position: absolute;
-  top: 14px;
-  right: 16px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #ffffff;
-  width: 34px;
-  height: 34px;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-main);
   cursor: pointer;
   font-size: 1rem;
 }
 
 .modal-body {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: start;
 }
 
 .modal-body img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
-  display: block;
-}
-
-.modal-info {
-  padding: 28px;
+  border-radius: 10px;
+  background: var(--bg-surface);
 }
 
 .modal-badge {
   display: inline-block;
-  background-color: rgba(185, 28, 28, 0.25);
-  color: #fca5a5;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
+  color: var(--blood);
+  margin-bottom: 0.45rem;
 }
 
 .modal-info h3 {
   font-family: 'Cinzel', serif;
   font-size: 1.5rem;
-  margin-bottom: 8px;
+  margin-bottom: 0.4rem;
 }
 
 .modal-meta {
+  color: var(--text-muted);
   font-size: 0.85rem;
-  color: var(--gold-aged);
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 }
 
 .modal-sinopse {
-  font-size: 0.92rem;
-  color: var(--text-ash);
-  line-height: 1.6;
+  color: #dcdce2;
+  font-size: 0.95rem;
+  line-height: 1.65;
 }
 
-/* === RODAPÉ === */
 .footer {
-  border-top: 1px solid var(--border-dark);
+  border-top: 1px solid var(--border);
   text-align: center;
-  padding: 26px 20px;
-  color: var(--text-ash);
+  padding: 1.8rem 1rem;
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
 
-/* === RESPONSIVIDADE === */
-@media (max-width: 1024px) {
-  .movies-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* =========================================
+   AJUSTES PARA TABLET E CELULAR
+========================================= */
+@media (max-width: 960px) {
+  .search-box {
+    order: 2;
+    flex: 1 1 180px;
+  }
+
+  .decade-menu {
+    order: 3;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border);
   }
 }
 
-@media (max-width: 768px) {
-  .movies-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 600px) {
+  .nav-container {
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
   }
-  .hero h1 {
-    font-size: 2.3rem;
-  }
-  .modal-body {
-    grid-template-columns: 1fr;
-  }
-  .modal-body img {
-    height: 240px;
-  }
-}
 
-@media (max-width: 500px) {
-  .movies-grid {
-    grid-template-columns: 1fr;
+  .logo {
+    font-size: 1.2rem;
   }
-  .search-box,
-  .search-box input {
+
+  .search-box {
+    flex: 1 1 100%;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2.5rem 1rem;
+    background:
+      linear-gradient(to top, var(--bg-main) 10%, rgba(10, 10, 12, 0.84) 100%),
+      url('imagens/exorcista.jpg') center/cover no-repeat;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn-blood,
+  .btn-ghost {
     width: 100%;
   }
-}
 
-.nav-container,
-.hero-content,
-.main-container {
-  max-width: 1460px;
-}
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
 
-/* === GRADE DE FILMES (6 POR LINHA) === */
-.movies-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 18px;
-}
+  .movie-info {
+    padding: 0.7rem;
+  }
 
-/* Ajusta o tamanho dos textos internos para ficarem proporcionais às 6 colunas */
-.movie-info {
-  padding: 12px;
-}
+  .movie-info h3 {
+    font-size: 0.9rem;
+  }
 
-.movie-info h3 {
-  font-family: 'Cinzel', serif;
-  font-size: 0.95rem;
-  line-height: 1.25;
-  margin-bottom: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+  .modal-card {
+    padding: 1.25rem;
+  }
 
-.movie-year {
-  font-size: 0.75rem;
-  color: var(--text-ash);
+  .modal-body {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .modal-body img {
+    max-width: 165px;
+    margin: 0 auto;
+  }
+
+  .modal-sinopse {
+    text-align: left;
+  }
 }
