@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fábrica de Massas Artesanais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-banner">
+      🔥 BENEFÍCIO EXCLUSIVO CONCEDIDO NESTA PÁGINA 
+    </header>
+
+    <main>
+      <!-- BLOCO 1: HERO (Estreito, focado no vídeo) -->
+      <section class="hero container">
+        <p class="video-call">👇 Assista ao vídeo e descubra como funciona</p>
+
+        <div class="video-wrapper" style="position: relative; overflow: hidden; border-radius: 16px;">
+          <video id="meu-video" width="100%" height="100%" playsinline preload="metadata" onclick="alternarPlay()" style="object-fit: cover; display: block; cursor: pointer;">
+            <source src="video-1.mp4#t=0.1" type="video/mp4">
+            Seu navegador não suporta a reprodução de vídeos.
+          </video>
+
+          <button id="btn-play-central" onclick="alternarPlay()" aria-label="Reproduzir vídeo">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="#ffffff">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+          </button>
+
+          <div class="barra-verde">
+            <button id="btn-play-barra" onclick="alternarPlay()" title="Play/Pause">
+              <svg id="icone-play-barra" viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
+                <polygon points="6,4 20,12 6,20"></polygon>
+              </svg>
+            </button>
+
+            <div class="progresso-topo" onclick="pularTempo(event)">
+              <div id="progresso-preenchido"></div>
+            </div>
+
+            <div class="icones-direita">
+              <button onclick="alert('Legendas embutidas no vídeo')" title="Legendas">
+                <span class="badge-cc">CC</span>
+              </button>
+
+              <button id="btn-volume" onclick="alternarMudo()" title="Som">
+                <svg id="icone-som" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+
+              <button onclick="alternarVelocidade()" id="btn-vel" title="Velocidade 1x / 1.5x">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"></path>
+                </svg>
+              </button>
+
+              <button title="Capítulos">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <circle cx="4" cy="6" r="1" fill="#ffffff"></circle>
+                  <circle cx="4" cy="12" r="1" fill="#ffffff"></circle>
+                  <circle cx="4" cy="18" r="1" fill="#ffffff"></circle>
+                </svg>
+              </button>
+
+              <button onclick="alternarTelaCheia()" title="Tela cheia">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                </svg>
+              </button>
+
+              <button onclick="alternarTelaCheia()" title="Mais opções">
+                <span style="font-weight: bold; letter-spacing: 2px; font-size: 16px;">•••</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <span class="subtitle-tag">RECEITAS + CUSTOS + APRESENTAÇÃO + VENDA</span>
+        <h1>Mais de 100 Segredos de Massas Artesanais para Criar uma Nova Fonte de Renda</h1>
+        <p class="highlight-italic">Mesmo sem experiência e usando apenas o que você já tem na sua cozinha.</p>
+        <p class="description">
+          Receba mais de 100 receitas testadas, guias de precificação, etiquetas prontas, opções de kits lucrativos e materiais de marketing para elevar ingredientes simples ao nível profissional.
+        </p>
+        <p class="description small">
+          Você aprende todo o passo a passo sem precisar de prática anterior, aparelhos profissionais ou cozinha grande.
+        </p>
+
+        <div class="benefits-card">
+          <ul>
+            <li><span class="check">✓</span> Receitas detalhadas, bem divididas e sem complicação</li>
+            <li><span class="check">✓</span> Opções doces, salgadas, gourmet e sazonais</li>
+            <li><span class="check">✓</span> Planilhas automáticas para calcular seus custos, definir o preço ideal e garantir sua margem de lucro</li>
+            <li><span class="check">✓</span> Modelos prontos para divulgar e valorizar suas massas caseiras</li>
+          </ul>
+        </div>
+
+        <a href="#comprar" class="cta-button">QUERO CONHECER O KIT COMPLETO</a>
+        <p class="security-note">Acesso digital • Liberação após a confirmação do pagamento</p>
+      </section>
+
+      <!-- BLOCO 2: SHOWCASE (Largo, igual ao modelo da imagem) -->
+      <section class="showcase">
+        <div class="showcase-inner">
+          <h2>Imagine Poder Produzir<br>Massas Assim 🥖</h2>
+          <p class="description">
+            Embalagens impecáveis, sabores e formatos variados, combos familiares e uma apresentação profissional que valoriza e destaca cada receita.
+          </p>
+
+          <!-- Setas de navegação do carrossel -->
+          <div class="carousel-controls">
+            <button class="nav-btn" onclick="mudarSlide(-1)" aria-label="Anterior">&#10094;</button>
+            <button class="nav-btn" onclick="mudarSlide(1)" aria-label="Próximo">&#10095;</button>
+          </div>
+
+          <!-- Janela do Carrossel -->
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="carrossel-massas">
+              
+              <!-- Card 1 -->
+              <div class="carousel-card">
+                <span class="card-tag">Receitas Testadas</span>
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Massa Artesanal">
+                <div class="card-overlay">
+                  <span class="overlay-kicker">RECEITA ARTESANAL</span>
+                  <h3>Padronização &amp; Textura Leve</h3>
+                  <p>Ponto exato sem falhar, com massa macia, saborosa e acabamento profissional</p>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="carousel-card">
+                <span class="card-tag">Presenteável</span>
+                <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80" alt="Kits Artesanais">
+                <div class="card-overlay">
+                  <span class="overlay-kicker">RECEITA ARTESANAL</span>
+                  <h3>Kits Artesanais de Sucesso</h3>
+                  <p>Opções ideais para datas comemorativas, presentes e encomendas</p>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="carousel-card">
+                <span class="card-tag">Destaque Supremo</span>
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80" alt="Linha Gourmet">
+                <div class="card-overlay">
+                  <span class="overlay-kicker">RECEITA ARTESANAL</span>
+                  <h3>Linha Gourmet de Luxo</h3>
+                  <p>Sabores refinados que se destacam e fidelizam clientes</p>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="carousel-card">
+                <span class="card-tag">Alta Panificação</span>
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80" alt="Pães Doces e Festivos">
+                <div class="card-overlay">
+                  <span class="overlay-kicker">RECEITA ARTESANAL</span>
+                  <h3>Pães Doces &amp; Festivos</h3>
+                  <p>Receitas especiais com alto valor agregado e margem de lucro</p>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="carousel-card">
+                <span class="card-tag">Design Profissional</span>
+                <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" alt="Fermentação Natural">
+                <div class="card-overlay">
+                  <span class="overlay-kicker">RECEITA ARTESANAL</span>
+                  <h3>Fermentação Natural</h3>
+                  <p>Formatos e apresentação que aumentam o valor percebido das suas vendas</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Barra Inferior: Botão Pausa/Play + Pílula Ativa + Bolinhas -->
+          <div class="carousel-pagination">
+            <button id="btn-pause-carousel" onclick="alternarAutoPlayCarrossel()" title="Pausar/Iniciar">❚❚</button>
+            <div class="dots-container" id="carousel-dots"></div>
+          </div>
+
+          <!-- Pílulas de categorias -->
+          <div class="category-pills">
+            <span>Pães Rústicos e de Fermentação Natural (Levain)</span>
+            <span>Pães Macios e Enriquecidos</span>
+            <span>Pães Recheados e Salgados</span>
+            <span>Pães Doces e Festivos</span>
+            <span>Pães Integrais e Funcionais</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCO 3: PASSO A PASSO (Estreito novamente) -->
+      <section class="steps-section container">
+        <span class="pill-badge">COMO FUNCIONA</span>
+        <h2>Do Zero à Primeira Massa Artesanal em 5 Passos</h2>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-number">01</div>
+            <div class="step-card">
+              <h3>📖 Escolha a Receita</h3>
+              <p>Navegue pelas mais de 100 receitas organizadas por categoria e escolha a melhor massa.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">02</div>
+            <div class="step-card">
+              <h3>📋 Separe os Ingredientes</h3>
+              <p>Itens simples de supermercado. Sem equipamentos caros.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">03</div>
+            <div class="step-card">
+              <h3>🥣 Prepare Seguindo o Passo a Passo</h3>
+              <p>Instruções claras e sequenciais, pensadas para iniciantes.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">04</div>
+            <div class="step-card">
+              <h3>🧮 Calcule Custos e Preço</h3>
+              <p>Use a calculadora para saber custo, preço e margem por receita.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">05</div>
+            <div class="step-card">
+              <h3>📢 Apresente e Venda</h3>
+              <p>Aplique rótulos, monte kits e divulgue com as mensagens prontas.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#comprar" class="cta-button">QUERO COMEÇAR AGORA &gt;</a>
+      </section>
+    </main>
+
+    <!-- Scripts: Player de Vídeo + Carrossel Infinito com Paginação -->
+    <script>
+      // === CONTROLES DO PLAYER DE VÍDEO ===
+      const video = document.getElementById('meu-video');
+      const btnCentral = document.getElementById('btn-play-central');
+      const iconeBarra = document.getElementById('icone-play-barra');
+      const preenchido = document.getElementById('progresso-preenchido');
+
+      function alternarPlay() {
+        if (video.paused) {
+          video.play();
+          btnCentral.style.display = 'none';
+          iconeBarra.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        } else {
+          video.pause();
+          btnCentral.style.display = 'flex';
+          iconeBarra.innerHTML = '<polygon points="6,4 20,12 6,20"></polygon>';
+        }
+      }
+
+      video.addEventListener('timeupdate', () => {
+        if (video.duration) {
+          const pct = (video.currentTime / video.duration) * 100;
+          preenchido.style.width = pct + '%';
+        }
+      });
+
+      video.addEventListener('ended', () => {
+        btnCentral.style.display = 'flex';
+        iconeBarra.innerHTML = '<polygon points="6,4 20,12 6,20"></polygon>';
+      });
+
+      function pularTempo(e) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const pos = (e.clientX - rect.left) / rect.width;
+        video.currentTime = pos * video.duration;
+      }
+
+      function alternarMudo() {
+        video.muted = !video.muted;
+        document.getElementById('btn-volume').style.opacity = video.muted ? '0.4' : '1';
+      }
+
+      function alternarVelocidade() {
+        video.playbackRate = video.playbackRate === 1 ? 1.5 : 1;
+        alert('Velocidade alterada para ' + video.playbackRate + 'x');
+      }
+
+      function alternarTelaCheia() {
+        if (video.requestFullscreen) {
+          video.requestFullscreen();
+        }
+      }
+
+      // === CARROSSEL INFINITO COM PAGINAÇÃO ===
+      const track = document.getElementById('carrossel-massas');
+      const dotsContainer = document.getElementById('carousel-dots');
+      const btnPause = document.getElementById('btn-pause-carousel');
+
+      let indiceAtual = 0;
+      let pausado = false;
+      let timerCarrossel;
+      let totalSlides = 0;
+      let dots = [];
+
+      if (track) {
+        const cardsOriginais = Array.from(track.children);
+        totalSlides = cardsOriginais.length;
+
+        // Clona os 3 primeiros cards no final para o loop infinito suave
+        cardsOriginais.slice(0, 3).forEach(card => {
+          track.appendChild(card.cloneNode(true));
+        });
+
+        // Cria as bolinhas indicadoras
+        cardsOriginais.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.classList.add('dot');
+          if (idx === 0) dot.classList.add('active');
+          dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+          dot.onclick = () => irParaSlide(idx);
+          dotsContainer.appendChild(dot);
+        });
+
+        dots = Array.from(dotsContainer.children);
+        iniciarCiclo();
+      }
+
+      function atualizarBolinhas(indice) {
+        const realIndex = indice % totalSlides;
+        dots.forEach((d, i) => d.classList.toggle('active', i === realIndex));
+      }
+
+      function aplicarDeslocamento(comAnimacao = true) {
+        const larguraCard = track.children[0].getBoundingClientRect().width + 20;
+        track.style.transition = comAnimacao ? 'transform 0.55s cubic-bezier(0.25, 1, 0.5, 1)' : 'none';
+        track.style.transform = `translateX(-${indiceAtual * larguraCard}px)`;
+      }
+
+      function mudarSlide(direcao) {
+        if (!track) return;
+        if (direcao === 1) {
+          indiceAtual++;
+          aplicarDeslocamento(true);
+          atualizarBolinhas(indiceAtual);
+
+          if (indiceAtual === totalSlides) {
+            setTimeout(() => {
+              indiceAtual = 0;
+              aplicarDeslocamento(false);
+            }, 560);
+          }
+        } else {
+          if (indiceAtual === 0) {
+            indiceAtual = totalSlides;
+            aplicarDeslocamento(false);
+            setTimeout(() => {
+              indiceAtual = totalSlides - 1;
+              aplicarDeslocamento(true);
+              atualizarBolinhas(indiceAtual);
+            }, 20);
+          } else {
+            indiceAtual--;
+            aplicarDeslocamento(true);
+            atualizarBolinhas(indiceAtual);
+          }
+        }
+      }
+
+      function irParaSlide(idx) {
+        indiceAtual = idx;
+        aplicarDeslocamento(true);
+        atualizarBolinhas(indiceAtual);
+      }
+
+      function iniciarCiclo() {
+        clearInterval(timerCarrossel);
+        timerCarrossel = setInterval(() => {
+          if (!pausado) mudarSlide(1);
+        }, 3000);
+      }
+
+      function alternarAutoPlayCarrossel() {
+        pausado = !pausado;
+        btnPause.textContent = pausado ? '▶' : '❚❚';
+      }
+
+      window.addEventListener('resize', () => {
+        if (track) aplicarDeslocamento(false);
+      });
+    </script>
+<section class="bonus-section">
+  <div class="section-wide-inner">
+    <span class="kicker-red">VOCÊ RECEBE MUITO MAIS QUE RECEITAS</span>
+    <h2>Tudo Para Sair da Ideia e<br>Começar Sua Produção</h2>
+    <p class="description">
+      Além das receitas, você recebe ferramentas e materiais que ajudam a calcular, apresentar e divulgar seus produtos.
+    </p>
+
+    <div class="bonus-grid">
+      <!-- Bônus 01 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 01</span>
+          <span class="tag-save">Economize R$ 97</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=500&q=80" alt="150+ Modelos de Rótulos">
+        </div>
+        <h3>150+ Modelos de Rótulos</h3>
+        <p>Modelos de apresentação e etiquetas para deixar suas embalagens mais bonitas e organizadas.</p>
+      </div>
+
+      <!-- Bônus 02 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 02</span>
+          <span class="tag-save">Economize R$ 67</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=80" alt="Calculadora de Custos e Precificação">
+        </div>
+        <h3>Calculadora de Custos e Precificação</h3>
+        <p>Descubra custo total, custo por receita, preço de venda e margem exata.</p>
+      </div>
+
+      <!-- Bônus 03 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 03</span>
+          <span class="tag-save">Economize R$ 47</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=500&q=80" alt="Mensagens Prontas Para Divulgação">
+        </div>
+        <h3>Mensagens Prontas Para Divulgação</h3>
+        <p>Textos para grupos e WhatsApp para atrair clientes sem parecer spam.</p>
+      </div>
+
+      <!-- Bônus 04 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 04</span>
+          <span class="tag-save">Economize R$ 47</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="30 Ideias de Kits Lucrativos">
+        </div>
+        <h3>30 Ideias de Kits Lucrativos</h3>
+        <p>Sugestões para degustação, presentes, família, festas, Natal e outras ocasiões.</p>
+      </div>
+
+      <!-- Bônus 05 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 05</span>
+          <span class="tag-save">Economize R$ 37</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=500&q=80" alt="Catálogo de Sabores">
+        </div>
+        <h3>Catálogo de Sabores</h3>
+        <p>Material visual organizado para apresentar suas opções de massas de forma atraente.</p>
+      </div>
+
+      <!-- Bônus 06 -->
+      <div class="bonus-card">
+        <div class="bonus-top">
+          <span class="tag-bonus">BÔNUS 06</span>
+          <span class="tag-save">Economize R$ 27</span>
+        </div>
+        <div class="bonus-img-box">
+          <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=500&q=80" alt="Ficha de Produção + Etiquetas">
+        </div>
+        <h3>Ficha de Produção + Etiquetas</h3>
+        <p>Organize receita, lote, quantidade, custo, validade e observações.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCO 5: COMPARATIVO ("Não é Apenas um Livro de Receitas") -->
+<section class="comparison-section">
+  <div class="section-medium-inner">
+    <h2>Não é Apenas um Livro de<br>Receitas</h2>
+
+    <div class="comparison-grid">
+      <!-- Lado Esquerdo: PDF Comum -->
+      <div class="comp-card comp-basic">
+        <h3>Um PDF comum</h3>
+        <ul>
+          <li><span class="icon-x">✕</span> Receitas soltas</li>
+          <li><span class="icon-x">✕</span> Você precisa organizar tudo sozinho</li>
+          <li><span class="icon-x">✕</span> Sem ajuda para precificar</li>
+          <li><span class="icon-x">✕</span> Sem material de apresentação</li>
+          <li><span class="icon-x">✕</span> Sem ferramentas para vender</li>
+        </ul>
+      </div>
+
+      <!-- Lado Direito: Acervo Completo -->
+      <div class="comp-card comp-pro">
+        <span class="comp-badge">Solução Completa</span>
+        <h3>Acervo de Massas Artesanais</h3>
+        <ul>
+          <li><span class="icon-check">✓</span> Mais de 100 receitas organizadas</li>
+          <li><span class="icon-check">✓</span> Calculadora de custo e lucro</li>
+          <li><span class="icon-check">✓</span> Rótulos e etiquetas</li>
+          <li><span class="icon-check">✓</span> Catálogo de sabores</li>
+          <li><span class="icon-check">✓</span> Ideias de kits</li>
+          <li><span class="icon-check">✓</span> Mensagens para divulgação</li>
+          <li><span class="icon-check">✓</span> Materiais de apoio à produção</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOCO 6: PREÇOS / CHECKOUT (#comprar) -->
+<section id="comprar" class="pricing-section">
+  <div class="section-medium-inner">
+    <span class="pricing-pill">ESCOLHA COMO QUER COMEÇAR</span>
+    <h2>Tenha Acesso Imediato ao<br>Material</h2>
+
+    <div class="pricing-grid">
+      <!-- Plano 1: Kit Completo (Destaque) -->
+      <div class="price-card price-featured">
+        <span class="featured-badge">★ MAIS ESCOLHIDO</span>
+        <h3>Kit Completo</h3>
+        <p class="price-sub">Tudo para começar com estrutura</p>
+
+        <div class="price-mockup">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Kit Completo de Massas Artesanais">
+        </div>
+
+        <ul class="price-list">
+          <li><span class="icon-check">✓</span> +100 Receitas de Massas Artesanais</li>
+          <li><span class="icon-check">✓</span> 150+ Modelos de Rótulos</li>
+          <li><span class="icon-check">✓</span> Calculadora de Custos</li>
+          <li><span class="icon-check">✓</span> 30 Ideias de Kits</li>
+          <li><span class="icon-check">✓</span> Catálogo de Sabores</li>
+          <li><span class="icon-check">✓</span> Mensagens de Divulgação</li>
+          <li><span class="icon-check">✓</span> Ficha de Produção + Etiquetas</li>
+        </ul>
+
+        <div class="price-box">
+          <span class="old-price">de R$ 97,00</span>
+          <div class="current-price"><small>R$</small>24<small>,90</small></div>
+          <span class="payment-note">acesso imediato e vitalício</span>
+        </div>
+
+        <a href="#checkout-completo" class="btn-buy btn-buy-green">QUERO O KIT COMPLETO</a>
+        <p class="guarantee-note">🛡️ 7 dias de garantia incondicional</p>
+      </div>
+
+      <!-- Plano 2: Kit Básico -->
+      <div class="price-card price-basic">
+        <h3>Kit Básico</h3>
+        <p class="price-sub">Para quem quer começar pelas receitas</p>
+
+        <ul class="price-list">
+          <li><span class="icon-check">✓</span> +100 Receitas de Massas Artesanais</li>
+          <li><span class="icon-check">✓</span> Calculadora de Custos</li>
+          <li><span class="icon-check">✓</span> Ficha de Produção</li>
+          <li class="disabled"><span class="icon-x">✕</span> Modelos de Rótulos</li>
+          <li class="disabled"><span class="icon-x">✕</span> Ideias de Kits</li>
+          <li class="disabled"><span class="icon-x">✕</span> Catálogo de Sabores</li>
+          <li class="disabled"><span class="icon-x">✕</span> Mensagens de Divulgação</li>
+        </ul>
+
+        <div class="price-box">
+          <span class="old-price">de R$ 47,00</span>
+          <div class="current-price"><small>R$</small>7<small>,00</small></div>
+          <span class="payment-note">acesso imediato</span>
+        </div>
+
+        <a href="#checkout-basico" class="btn-buy btn-buy-red">QUERO O KIT BÁSICO</a>
+        <p class="guarantee-note">🛡️ 7 dias de garantia incondicional</p>
+      </div>
+    </div>
+  </div>
+</section>    
+</body>
+</html>
