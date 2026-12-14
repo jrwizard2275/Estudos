@@ -1,17 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./index.html",
-    "./script.js",
-    "./js/**/*.js",
-  ],
+  content: ["./**/*.{html,js}"],
   theme: {
     extend: {
       backgroundImage: {
-        "home": "url('../imagens/bg.png')"
+        "home": "url('/imagens/bg.png')"
       }
     },
   },
   plugins: [],
 }
-
