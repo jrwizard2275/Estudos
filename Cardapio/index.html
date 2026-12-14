@@ -156,7 +156,7 @@
     </div>
   </div>
 <!--MODAL CART-->
-<div class="bg-black/60 w-full h-full fixed top-0 left-0 z-[99] flex items-center justify-center hidden">
+<div id="cart-modal" class="bg-black/60 w-full h-full fixed top-0 left-0 z-[99] flex items-center justify-center hidden">
   <div class="bg-white p-5 rounded-md min-w-[90%] md:min-w-[600px]">
     <h2 class="text-center font-bold text-3xl mb-2">Meu carrinho</h2>
 <div id="cart-items" class="flex justify-between mb-2 flex-col"></div>
@@ -164,7 +164,7 @@
 <p class="font-bold mt-4">Endereço de entrega:</p>
 <input type="text" placeholder="Digite seu endereço completo..." id="adress" class="w-full border-2 p-1 rounded my-1 ">
 <p class="text-red-500 hidden" id="adress-warn">Digite seu endereço completo</p>
-<div class="flex item-center justify-between mt-5 w-full">
+<div class="flex items-center justify-between mt-5 w-full">
   <button id="close-modal-btn">Fechar</button>
   <button id="checkout-btn" class="bg-green-500 text-white px-4 py-1 rounded">Finalizar Pedido</button>
 </div>
