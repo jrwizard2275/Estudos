@@ -161,8 +161,13 @@
     <h2 class="text-center font-bold text-3xl mb-2">Meu carrinho</h2>
 <div id="cart-items" class="flex justify-between mb-2 flex-col"></div>
 <p class="font-bold">Total: <span id="cart-total">0.00</span></p>
-<p class="font-bold">Endereço de entrega:</p>
-<input type="text" placeholder="Digite seu endereço completo..." id="adress" class="w-full border-2 p-1">
+<p class="font-bold mt-4">Endereço de entrega:</p>
+<input type="text" placeholder="Digite seu endereço completo..." id="adress" class="w-full border-2 p-1 rounded my-1 ">
+<p class="text-red-500 hidden" id="adress-warn">Digite seu endereço completo</p>
+<div>
+  <button id="close-modal-btn">Fechar</button>
+  <button id="checkout-btn" class="bg-green-500 text-white px-4 py-1">Finalizar Pedido</button>
+</div>
 
   </div>
 
