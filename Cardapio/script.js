@@ -9,6 +9,13 @@ const cartCounter = document.getElementById("cart-count")
 const adressInput = document.getElementById("adress")
 const addressWarn = document.getElementById("address-warn")
 
+//ABRIR O MODAL DO CARRINHO
 cartbtn.addEventListener("click", function(){
 cartmodal.style.display = "flex"
+})
+//FECHAR O MODAL]
+cartmodal.addEventListener("click", function(event){
+if(event.target===cartmodal){
+    cartmodal.style.display ="none"
+}
 })
