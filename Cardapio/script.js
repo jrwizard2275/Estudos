@@ -9,6 +9,8 @@ const cartCounter = document.getElementById("cart-count")
 const adressInput = document.getElementById("adress")
 const addressWarn = document.getElementById("address-warn")
 
+let cart = [];
+
 //ABRIR O MODAL DO CARRINHO
 cartbtn.addEventListener("click", function(){
 cartmodal.style.display = "flex"
@@ -30,8 +32,8 @@ menu.addEventListener("click", function(event){
 let parentButton = event.target.closest(".add-to-cart-btn")
 
 if(parentButton){
-    const name = parentButton.getAttibuet("data-name")
-    const price = parseFloat(parentButton.getAttibuet("data-price"))
+    const name = parentButton.getAttribute("data-name")
+    const price = parseFloat(parentButton.getAttribute("data-price"))
    
     addToCart(name, price)
    
@@ -40,6 +42,42 @@ if(parentButton){
 })
 //Função para adicionar no carrinho
 function addToCart(name, price){
-    alert("O item é"+name)
+    const existingItem = cart.find(item => item.name === name)
+    if(existingItem){
+        existingItem.quantity +=1;
+    }else{
+        cart.push({
+        name,
+        price,
+        quantity: 1,
+    })
+    }
+updateCartModal()    
 }
 
+//ATUALIZAR CARRINHO
+function updateCartModal(){
+    cartItemsContainer.innerHTML ="";
+    let total =0;
+
+cart.forEach(item =>{
+    const cartItemsElement = document.createElement("div");
+
+    cartItemsElement.innerHTML = `
+    <div>
+    <div>
+    <p>${item.name}</p>
+    <p>${item.quantity}</p>
+    <p>${item.price}</p>
+    </div> 
+    <div>
+    <button>
+    Remover
+    </button>
+    </div>
+
+    </div>
+    `
+    
+})
+}
