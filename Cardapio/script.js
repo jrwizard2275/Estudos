@@ -19,3 +19,27 @@ if(event.target===cartmodal){
     cartmodal.style.display ="none"
 }
 })
+
+closeModalBtn.addEventListener("click", function(){
+    cartmodal.style.display ="none"
+})
+
+menu.addEventListener("click", function(event){
+   // console.log(event.target)
+
+let parentButton = event.target.closest(".add-to-cart-btn")
+
+if(parentButton){
+    const name = parentButton.getAttibuet("data-name")
+    const price = parseFloat(parentButton.getAttibuet("data-price"))
+   
+    addToCart(name, price)
+   
+}
+
+})
+//Função para adicionar no carrinho
+function addToCart(name, price){
+    alert("O item é"+name)
+}
+
