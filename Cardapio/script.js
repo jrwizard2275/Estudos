@@ -6,7 +6,7 @@ const cartTotal = document.getElementById("cart-total")
 const checkoutBtn = document.getElementById("checkout-btn")
 const closeModalBtn = document.getElementById("close-modal-btn")
 const cartCounter = document.getElementById("cart-count")
-const adressInput = document.getElementById("adress")
+const addressInput = document.getElementById("address")
 const addressWarn = document.getElementById("address-warn")
 
 let cart = [];
@@ -14,7 +14,9 @@ let cart = [];
 //ABRIR O MODAL DO CARRINHO
 cartbtn.addEventListener("click", function(){
 cartmodal.style.display = "flex"
+updateCartModal();
 })
+
 //FECHAR O MODAL]
 cartmodal.addEventListener("click", function(event){
 if(event.target===cartmodal){
@@ -62,22 +64,30 @@ function updateCartModal(){
 
 cart.forEach(item =>{
     const cartItemsElement = document.createElement("div");
+    cartItemsElement.classList.add("flex", "justify-between", "mb-4","flex-col")
 
     cartItemsElement.innerHTML = `
+    <div class="flex items-center justify-between">
     <div>
-    <div>
-    <p>${item.name}</p>
-    <p>${item.quantity}</p>
-    <p>${item.price}</p>
+    <p class="font-bold">${item.name}</p>
+    <p>Qtd: ${item.quantity}</p>
+    <p class="font-medium mt-2">${item.price.toFixed(2)}</p>
     </div> 
-    <div>
+    
     <button>
     Remover
     </button>
-    </div>
+   
 
     </div>
     `
-    
+total += item.price * item.quantity;
+
+cartItemsContainer.appendChild(cartItemsElement)   
 })
+cartTotal.textContent = total.toLocaleString("pt-BR", {
+    style: "currency", 
+    currency: "BRL"
+});
+
 }
