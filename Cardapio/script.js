@@ -89,5 +89,5 @@ cartTotal.textContent = total.toLocaleString("pt-BR", {
     style: "currency", 
     currency: "BRL"
 });
-
+cartCounter.innerHTML = cart.length;
 }
